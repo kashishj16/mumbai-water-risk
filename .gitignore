@@ -1,0 +1,15 @@
+# Raw CWC bulletin PDFs: ~450 files, ~1 GB. Re-derivable via scripts 01 + 02b.
+data/raw/cwc/pdf/
+
+# SQLite database is a build artifact of scripts/06_build_db.py
+*.db
+
+# Cached raw HTML is kept (small, and it is the provenance for the live
+# snapshot) -- data/raw/live/ is intentionally NOT ignored.
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db

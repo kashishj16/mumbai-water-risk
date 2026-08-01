@@ -1,0 +1,13 @@
+obs_date,lake,stock_pct,stock_ml,source,note
+2026-07-27,Bhatsa,86.86,622794.0,mumbailakewaterlevel.in,live snapshot
+2026-07-27,Upper Vaitarna,75.76,172022.0,mumbailakewaterlevel.in,live snapshot
+2026-07-27,Middle Vaitarna,91.21,176516.0,mumbailakewaterlevel.in,live snapshot
+2026-07-27,Modak Sagar,100.0,128925.0,mumbailakewaterlevel.in,live snapshot
+2026-07-27,Tansa,98.93,143534.0,mumbailakewaterlevel.in,live snapshot
+2026-07-27,Vihar,100.0,27698.0,mumbailakewaterlevel.in,live snapshot
+2026-07-27,Tulsi,100.0,8046.0,mumbailakewaterlevel.in,live snapshot
+2026-07-27,SYSTEM_TOTAL,88.4,1279534.0,mumbailakewaterlevel.in,live snapshot
+2025-07-27,SYSTEM_TOTAL,89.7,,mumbailakewaterlevel.in,same-date prior-year figure printed on tracker
+2024-07-27,SYSTEM_TOTAL,71.95,,mumbailakewaterlevel.in,same-date prior-year figure printed on tracker
+2025-07-27,SYSTEM_TOTAL,89.7,,mumbailakewaterlevel.in,same-date prior-year figure printed on tracker
+2024-07-27,SYSTEM_TOTAL,71.95,,mumbailakewaterlevel.in,same-date prior-year figure printed on tracker

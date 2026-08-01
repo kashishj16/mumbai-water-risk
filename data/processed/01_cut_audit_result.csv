@@ -1,0 +1,9 @@
+event_date,action,cut_pct,cause_category,stock_pct_at_event,stock_measured_on,stock_usability,stock_band,confidence,stated_reason
+2016-08-05,imposed,20,scarcity,,,no stock reading,unknown,reported,Low lake storage after deficient monsoon
+2018-11-01,imposed,10,scarcity,88.26,2018-08-14,STOCK NOT CONTEMPORANEOUS - do not interpret,unusable,reported,Low lake storage
+2024-05-30,imposed,5,scarcity,,,no stock reading,unknown,verified,Depleted lake stock ahead of monsoon
+2024-06-05,imposed,10,scarcity,9.69,2024-06-05,contemporaneous,low (<30%),verified,Stock down to ~9.69% of useful capacity
+2024-07-29,withdrawn,10,scarcity,,,no stock reading,unknown,verified,Heavy rain restored catchment stock
+2026-05-15,imposed,10,precaution,,,no stock reading,unknown,verified,Pre-monsoon conservation; El Nino rainfall-deficit forecast
+2026-07-14,imposed,20,conveyance,49.73,2026-07-15,contemporaneous,moderate (30-60%),verified,Urgent repairs to pneumatic gates at Pise weir/bandhara plus irregular
+2026-07-24,retained,10,precaution,77.0,2026-07-24,contemporaneous,high (>60%),verified,El Nino expected to persist; state irrigation department directed civi

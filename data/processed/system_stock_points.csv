@@ -1,0 +1,10 @@
+obs_date,system_stock_pct,system_stock_ml,source
+2024-06-05,9.69,140249,BMC via Deccan Herald
+2024-07-15,35.11,508169,lokmattimes (same-date prior-year figure)
+2024-07-27,71.95,1041378,tracker same-date prior-year figure
+2025-07-15,78.3,1133285,lokmattimes (same-date prior-year figure)
+2025-07-27,89.7,1298285,tracker same-date prior-year figure
+2026-07-15,49.73,719774,BMC HE Dept 6am reading via lokmattimes
+2026-07-24,77.0,1114470,BMC via Free Press Journal
+2026-07-25,83.68,1211153,BMC via Free Press Journal
+2026-07-27,88.4,1279469,mumbailakewaterlevel.in live scrape

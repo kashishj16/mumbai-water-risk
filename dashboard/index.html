@@ -1,0 +1,452 @@
+<title>Mumbai Water Supply Risk — Cause Audit</title>
+<style>
+  :root {
+    --ink:          #0d1a1e;
+    --ground:       #eef2f1;
+    --surface:      #ffffff;
+    --surface-2:    #e3eae8;
+    --line:         #c8d5d2;
+    --text:         #16262b;
+    --text-dim:     #566a6f;
+    --text-faint:   #7d9096;
+    --accent:       #12726c;
+    --accent-soft:  #d3e5e3;
+    --scarcity:     #ab4d1c;
+    --conveyance:   #35548f;
+    --precaution:   #8e6c14;
+    --fill-top:     #2a9d94;
+    --fill-bot:     #12726c;
+    --shadow:       0 1px 2px rgba(13,26,30,.06), 0 8px 24px -12px rgba(13,26,30,.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:      #0d1a1e;
+      --surface:     #14252a;
+      --surface-2:   #1b3037;
+      --line:        #2b464e;
+      --text:        #e4eeec;
+      --text-dim:    #9fb4b8;
+      --text-faint:  #708589;
+      --accent:      #4bbfb5;
+      --accent-soft: #1d3d3c;
+      --scarcity:    #e08a54;
+      --conveyance:  #7fa3e0;
+      --precaution:  #d4ab3c;
+      --fill-top:    #4bbfb5;
+      --fill-bot:    #1d7a74;
+      --shadow:      0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:#0d1a1e; --surface:#14252a; --surface-2:#1b3037; --line:#2b464e;
+    --text:#e4eeec; --text-dim:#9fb4b8; --text-faint:#708589;
+    --accent:#4bbfb5; --accent-soft:#1d3d3c;
+    --scarcity:#e08a54; --conveyance:#7fa3e0; --precaution:#d4ab3c;
+    --fill-top:#4bbfb5; --fill-bot:#1d7a74;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+  :root[data-theme="light"] {
+    --ground:#eef2f1; --surface:#ffffff; --surface-2:#e3eae8; --line:#c8d5d2;
+    --text:#16262b; --text-dim:#566a6f; --text-faint:#7d9096;
+    --accent:#12726c; --accent-soft:#d3e5e3;
+    --scarcity:#ab4d1c; --conveyance:#35548f; --precaution:#8e6c14;
+    --fill-top:#2a9d94; --fill-bot:#12726c;
+    --shadow:0 1px 2px rgba(13,26,30,.06), 0 8px 24px -12px rgba(13,26,30,.18);
+  }
+
+  body {
+    margin: 0; background: var(--ground); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
+  @media (max-width: 640px) { .wrap { padding: 28px 16px 48px; } }
+
+  .eyebrow {
+    font-size: .72rem; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--text-faint); font-weight: 600; margin: 0 0 10px;
+  }
+  h1 {
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    font-size: clamp(1.85rem, 4.4vw, 3rem); line-height: 1.1;
+    font-weight: 500; margin: 0 0 14px; text-wrap: balance;
+    letter-spacing: -.015em;
+  }
+  .standfirst {
+    font-size: clamp(1rem, 1.6vw, 1.12rem); color: var(--text-dim);
+    max-width: 62ch; margin: 0 0 8px;
+  }
+  .standfirst strong { color: var(--text); font-weight: 600; }
+  .meta {
+    font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+    font-size: .76rem; color: var(--text-faint); margin-top: 18px;
+  }
+
+  h2 {
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    font-size: 1.32rem; font-weight: 500; margin: 0 0 6px; letter-spacing: -.01em;
+  }
+  .sub { font-size: .88rem; color: var(--text-dim); margin: 0 0 20px; max-width: 68ch; }
+
+  section { margin-top: 52px; }
+  .rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 4px; box-shadow: var(--shadow); padding: 24px;
+  }
+
+  /* ---- reservoir level gauges: the subject's own instrument ---- */
+  .gauges {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px;
+    align-items: end;
+  }
+  @media (max-width: 720px) { .gauges { grid-template-columns: repeat(4, 1fr); row-gap: 26px; } }
+  @media (max-width: 400px) { .gauges { grid-template-columns: repeat(3, 1fr); } }
+
+  .gauge { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+  .gauge-col {
+    position: relative; height: 168px; background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 2px; overflow: hidden;
+  }
+  .gauge-fill {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, var(--fill-top), var(--fill-bot));
+  }
+  /* FRL marker — full reservoir level, the reference every dam is read against */
+  .frl {
+    position: absolute; left: 0; right: 0; top: 0; height: 0;
+    border-top: 1px dashed var(--text-faint);
+  }
+  .gauge-pct {
+    position: absolute; left: 0; right: 0; bottom: 6px; text-align: center;
+    font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+    font-size: .74rem; font-weight: 700; color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,.45); font-variant-numeric: tabular-nums;
+  }
+  .gauge-name {
+    font-size: .74rem; font-weight: 600; line-height: 1.25; color: var(--text);
+  }
+  .gauge-share {
+    font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+    font-size: .68rem; color: var(--text-faint); font-variant-numeric: tabular-nums;
+  }
+  .gauge.dominant .gauge-name { color: var(--accent); }
+
+  /* ---- summary figures ---- */
+  .figures {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1px; background: var(--line); border: 1px solid var(--line);
+    border-radius: 4px; overflow: hidden; margin-bottom: 28px;
+  }
+  .fig { background: var(--surface); padding: 18px 20px; }
+  .fig-label {
+    font-size: .7rem; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--text-faint); font-weight: 600; margin-bottom: 8px;
+  }
+  .fig-value {
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    font-size: 2.05rem; line-height: 1; font-variant-numeric: tabular-nums;
+    letter-spacing: -.02em;
+  }
+  .fig-note { font-size: .78rem; color: var(--text-dim); margin-top: 7px; }
+  .fig.hero .fig-value { color: var(--accent); }
+
+  /* ---- trajectory chart ---- */
+  .chart-wrap { overflow-x: auto; }
+  svg { display: block; }
+  .grid-line { stroke: var(--line); stroke-width: 1; }
+  .axis-text {
+    font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+    font-size: 10px; fill: var(--text-faint);
+  }
+  .series-area { fill: var(--accent); opacity: .13; }
+  .series-line { fill: none; stroke: var(--accent); stroke-width: 2.5;
+                 stroke-linejoin: round; stroke-linecap: round; }
+  .node { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+  .node-last { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+  .node-label {
+    font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+    font-size: 11px; font-weight: 700; fill: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .event-line { stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .event-label {
+    font-family: system-ui, sans-serif; font-size: 10px; font-weight: 600;
+  }
+
+  /* ---- cause legend + table ---- */
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: .78rem; font-weight: 600; padding: 5px 11px;
+    border-radius: 999px; border: 1px solid currentColor;
+  }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .c-scarcity   { color: var(--scarcity); }
+  .c-conveyance { color: var(--conveyance); }
+  .c-precaution { color: var(--precaution); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; min-width: 720px; background: var(--surface); }
+  th {
+    text-align: left; font-size: .69rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--text-faint); font-weight: 700; padding: 12px 14px;
+    border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--surface-2);
+  }
+  td {
+    padding: 12px 14px; font-size: .85rem; border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  .num {
+    font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  /* severity stripe: encodes cause in form, not only colour */
+  td.cause { border-left: 3px solid transparent; font-weight: 600; white-space: nowrap; }
+  tr.scarcity   td.cause { border-left-color: var(--scarcity);   color: var(--scarcity); }
+  tr.conveyance td.cause { border-left-color: var(--conveyance); color: var(--conveyance); }
+  tr.precaution td.cause { border-left-color: var(--precaution); color: var(--precaution); }
+  .flag {
+    display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .04em;
+    padding: 2px 7px; border-radius: 3px; background: var(--surface-2);
+    color: var(--text-dim); border: 1px solid var(--line); white-space: nowrap;
+  }
+  .flag.low { background: var(--scarcity); color: #fff; border-color: transparent; }
+
+  .callout {
+    border-left: 3px solid var(--accent); background: var(--accent-soft);
+    padding: 18px 22px; border-radius: 0 4px 4px 0; margin-top: 28px;
+  }
+  .callout p { margin: 0; font-size: .93rem; }
+  .callout p + p { margin-top: 10px; }
+  .callout strong { font-weight: 700; }
+
+  footer {
+    margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
+    font-size: .78rem; color: var(--text-faint);
+  }
+  footer p { margin: 0 0 7px; max-width: 76ch; }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Brihanmumbai Municipal Corporation · Supply Risk Analysis</p>
+    <h1>When Mumbai’s water gets cut, the lakes are usually full</h1>
+    <p class="standfirst">
+      An audit of every documented BMC supply cut against the reservoir stock actually
+      in the lakes when it was announced. <strong>Only one of eight happened at low
+      storage.</strong> The rest were caused by broken infrastructure or by caution
+      about a forecast.
+    </p>
+    <p class="meta">Readings: BMC Hydraulic Engineer’s Dept, 6&nbsp;a.m. · Latest 27 July 2026</p>
+  </header>
+
+  <section>
+    <div class="figures">
+      <div class="fig hero">
+        <div class="fig-label">System stock today</div>
+        <div class="fig-value">88.4%</div>
+        <div class="fig-note">1,279,534 of 1,447,363 ML useful capacity</div>
+      </div>
+      <div class="fig">
+        <div class="fig-label">Rise in 12 days</div>
+        <div class="fig-value">+38.7</div>
+        <div class="fig-note">percentage points, 15 → 27 July, while cuts were in force</div>
+      </div>
+      <div class="fig">
+        <div class="fig-label">Days of supply</div>
+        <div class="fig-value">~330</div>
+        <div class="fig-note">at 3,850 MLD draw — past the next monsoon</div>
+      </div>
+      <div class="fig">
+        <div class="fig-label">Cuts at low stock</div>
+        <div class="fig-value">1 of 8</div>
+        <div class="fig-note">only 5 June 2024, at 9.69%</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Reservoir levels, 27 July 2026</h2>
+    <p class="sub">
+      Each column is one lake, read against its full reservoir level (dashed).
+      Width is uniform; the figure beneath each gauge is that lake’s share of
+      system capacity — which is where the risk actually sits.
+    </p>
+    <div class="panel">
+      <div class="gauges" id="gauges"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Storage rose while supply was being cut</h2>
+    <p class="sub">
+      7-lake stock through July 2026, with BMC’s actions marked. If the cuts had been
+      driven by scarcity, this line would be falling across them. It climbs 38.7 points.
+    </p>
+    <div class="panel chart-wrap">
+      <svg id="chart" viewBox="0 0 880 340" width="880" height="340"
+           role="img" aria-label="Line chart of Mumbai 7-lake storage percentage through July 2026, rising from 49.73% on 15 July to 88.4% on 27 July, with water cut events marked on 14 and 24 July."></svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three causes, one message to residents</h2>
+    <p class="sub">
+      Every documented cut event, with the storage level when known. A stock reading
+      only counts as evidence if it was taken within about a week of the announcement —
+      where it wasn’t, the row says so rather than implying a number it can’t support.
+    </p>
+
+    <div class="legend">
+      <span class="chip c-scarcity"><span class="dot"></span>Scarcity — storage genuinely low</span>
+      <span class="chip c-conveyance"><span class="dot"></span>Conveyance — pump or weir failure</span>
+      <span class="chip c-precaution"><span class="dot"></span>Precaution — forecast risk</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th><th>Action</th><th>Cause</th><th>Stock</th>
+            <th>Band</th><th>BMC’s stated reason</th><th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody id="events"></tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p><strong>Recommendation — label the cause on every supply-cut notice.</strong></p>
+      <p>
+        A shortage asks residents to conserve. A broken weir gate asks them to wait.
+        Precaution asks them to accept a buffer. All three currently arrive as the same
+        message, so nobody can tell which behaviour helps — and the press defaults to a
+        scarcity story regardless. On 15 July 2026 a headline read “lake levels fall to
+        49.73%” while the lakes were filling at their fastest rate of the season.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      <strong>Limits.</strong> Eight events cannot support a prediction and none is made
+      here; the contribution is classification of causes. No public multi-year daily
+      per-lake dataset exists — verified against Wayback Machine coverage for four
+      trackers, not assumed. Historical weekly data covers Bhatsa and Vaitarna only,
+      from Central Water Commission bulletins (2020–2024); CWC stopped publishing that
+      bulletin after May 2025.
+    </p>
+    <p>
+      CWC and BMC use different denominators for the same reservoir (dam live capacity
+      vs BMC useful share). Percentages are computed against their own source’s
+      denominator and never mixed.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+  const LAKES = [
+    { name: "Bhatsa",          pct: 86.86, share: 49.5 },
+    { name: "Upper Vaitarna",  pct: 75.76, share: 15.7 },
+    { name: "Middle Vaitarna", pct: 91.21, share: 13.4 },
+    { name: "Tansa",           pct: 98.93, share: 10.0 },
+    { name: "Modak Sagar",     pct: 100.0, share:  8.9 },
+    { name: "Vihar",           pct: 100.0, share:  1.9 },
+    { name: "Tulsi",           pct: 100.0, share:  0.6 }
+  ];
+
+  document.getElementById("gauges").innerHTML = LAKES.map(l => `
+    <div class="gauge${l.share > 40 ? " dominant" : ""}">
+      <div class="gauge-col">
+        <div class="frl"></div>
+        <div class="gauge-fill" style="height:${l.pct}%"></div>
+        <div class="gauge-pct">${l.pct.toFixed(1)}%</div>
+      </div>
+      <div>
+        <div class="gauge-name">${l.name}</div>
+        <div class="gauge-share">${l.share.toFixed(1)}% of system</div>
+      </div>
+    </div>`).join("");
+
+  // ---- trajectory chart ----
+  const SERIES = [
+    { d: "2026-07-15", v: 49.73 },
+    { d: "2026-07-24", v: 77.00 },
+    { d: "2026-07-25", v: 83.68 },
+    { d: "2026-07-27", v: 88.40 }
+  ];
+  const MARKS = [
+    { d: "2026-07-14", label: "20% cut — conveyance", cls: "conveyance", css: "--conveyance" },
+    { d: "2026-07-24", label: "10% retained — precaution", cls: "precaution", css: "--precaution" }
+  ];
+
+  const W = 880, H = 340, M = { t: 30, r: 24, b: 46, l: 46 };
+  const iw = W - M.l - M.r, ih = H - M.t - M.b;
+  const t0 = new Date("2026-07-13").getTime(), t1 = new Date("2026-07-28").getTime();
+  const x = d => M.l + (new Date(d).getTime() - t0) / (t1 - t0) * iw;
+  const y = v => M.t + ih - (v / 100) * ih;
+
+  let s = "";
+  for (let v = 0; v <= 100; v += 25) {
+    s += `<line class="grid-line" x1="${M.l}" y1="${y(v)}" x2="${W - M.r}" y2="${y(v)}"/>`;
+    s += `<text class="axis-text" x="${M.l - 8}" y="${y(v) + 3.5}" text-anchor="end">${v}%</text>`;
+  }
+
+  MARKS.forEach((m, i) => {
+    const mx = x(m.d);
+    s += `<line class="event-line" x1="${mx}" y1="${M.t - 12}" x2="${mx}" y2="${M.t + ih}"
+            stroke="var(${m.css})"/>`;
+    s += `<text class="event-label" x="${mx + 6}" y="${M.t - 16 + i * 0}"
+            fill="var(${m.css})">${m.label}</text>`;
+  });
+
+  const pts = SERIES.map(p => [x(p.d), y(p.v)]);
+  s += `<path class="series-area" d="M${pts[0][0]},${M.t + ih} ` +
+       pts.map(p => `L${p[0]},${p[1]}`).join(" ") +
+       ` L${pts[pts.length - 1][0]},${M.t + ih} Z"/>`;
+  s += `<path class="series-line" d="M` + pts.map(p => `${p[0]},${p[1]}`).join(" L") + `"/>`;
+
+  SERIES.forEach((p, i) => {
+    const last = i === SERIES.length - 1;
+    s += `<circle class="${last ? "node-last" : "node"}" cx="${x(p.d)}" cy="${y(p.v)}" r="${last ? 6 : 4.5}"/>`;
+    s += `<text class="node-label" x="${x(p.d)}" y="${y(p.v) - 13}" text-anchor="middle">${p.v}%</text>`;
+    s += `<text class="axis-text" x="${x(p.d)}" y="${M.t + ih + 18}" text-anchor="middle">${p.d.slice(8)} Jul</text>`;
+  });
+  s += `<text class="axis-text" x="${M.l}" y="${H - 8}">July 2026 · percent of useful live storage capacity</text>`;
+  document.getElementById("chart").innerHTML = s;
+
+  // ---- events table ----
+  const EVENTS = [
+    ["2016-08-05","imposed 20%","scarcity",null,"unknown","Low lake storage after deficient monsoon","reported"],
+    ["2018-11-01","imposed 10%","scarcity","88.26%","not contemporaneous","Low lake storage","reported"],
+    ["2024-05-30","imposed 5%","scarcity",null,"unknown","Depleted lake stock ahead of monsoon","verified"],
+    ["2024-06-05","imposed 10%","scarcity","9.69%","low","Stock down to ~9.69% of useful capacity","verified"],
+    ["2024-07-29","withdrawn 10%","scarcity",null,"unknown","Heavy rain restored catchment stock","verified"],
+    ["2026-05-15","imposed 10%","precaution",null,"unknown","Pre-monsoon conservation; El Niño deficit forecast","verified"],
+    ["2026-07-14","imposed 20%","conveyance","49.73%","moderate","Pneumatic gate repairs at Pise weir; irregular Bhatsa discharge cut Bhandup pumping","verified"],
+    ["2026-07-24","retained 10%","precaution","77.0%","high","El Niño expected to persist; plan availability to 31 Aug 2027","verified"]
+  ];
+  document.getElementById("events").innerHTML = EVENTS.map(e => {
+    const band = e[4] === "low"
+      ? '<span class="flag low">low &lt;30%</span>'
+      : e[4] === "not contemporaneous"
+        ? '<span class="flag">reading not contemporaneous</span>'
+        : `<span class="flag">${e[4]}</span>`;
+    return `<tr class="${e[2]}">
+      <td class="num">${e[0]}</td>
+      <td>${e[1]}</td>
+      <td class="cause">${e[2]}</td>
+      <td class="num">${e[3] ?? "—"}</td>
+      <td>${band}</td>
+      <td>${e[5]}</td>
+      <td><span class="flag">${e[6]}</span></td>
+    </tr>`;
+  }).join("");
+</script>

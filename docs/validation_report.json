@@ -1,0 +1,58 @@
+[
+  {
+    "id": "V1",
+    "check": "stock_pct within 0-100 in lake_snapshot",
+    "violations": 0,
+    "status": "PASS",
+    "examples": []
+  },
+  {
+    "id": "V2",
+    "check": "stock_ml never exceeds the lake's useful capacity",
+    "violations": 0,
+    "status": "PASS",
+    "examples": []
+  },
+  {
+    "id": "V3",
+    "check": "system_stock_pct within 0-100",
+    "violations": 0,
+    "status": "PASS",
+    "examples": []
+  },
+  {
+    "id": "V4",
+    "check": "every water-cut event carries a source URL",
+    "violations": 0,
+    "status": "PASS",
+    "examples": []
+  },
+  {
+    "id": "V5",
+    "check": "sum of per-lake useful capacity reconciles to BMC system total (1,447,363 ML)",
+    "violations": 0,
+    "status": "PASS",
+    "examples": []
+  },
+  {
+    "id": "V6",
+    "check": "per-lake stock_ml sums to the reported system total on the snapshot date",
+    "violations": 0,
+    "status": "PASS",
+    "examples": []
+  },
+  {
+    "id": "V7",
+    "check": "every event has a cause_category assigned",
+    "violations": 0,
+    "status": "PASS",
+    "examples": []
+  },
+  {
+    "id": "V8",
+    "check": "no event dated in the future",
+    "violations": 0,
+    "status": "PASS",
+    "examples": []
+  }
+]

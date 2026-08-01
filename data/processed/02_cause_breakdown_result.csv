@@ -1,0 +1,4 @@
+cause_category,events,imposed,retained,withdrawn,avg_stock_pct_when_known,min_stock_pct,max_stock_pct,verified_rows
+scarcity,5,4,0,1,49.0,9.7,88.3,3
+precaution,2,1,1,0,77.0,77.0,77.0,2
+conveyance,1,1,0,0,49.7,49.7,49.7,1

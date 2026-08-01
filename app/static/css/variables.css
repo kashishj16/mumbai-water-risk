@@ -1,0 +1,136 @@
+/*
+  Design tokens.
+
+  This palette and type system is inherited from the project's original
+  report (dashboard/index.html) rather than invented fresh: teal reads as
+  "water," the serif/mono pairing reads as "field report," and the three
+  cause colors (scarcity/conveyance/precaution) are unchanged so the same
+  color always means the same thing everywhere this data appears.
+*/
+:root {
+  /* -- surfaces (light default) -- */
+  --ground:      #eef2f1;
+  --surface:     #ffffff;
+  --surface-2:   #e3eae8;
+  --surface-3:   #d7e2df;
+  --line:        #c8d5d2;
+  --line-soft:   #dbe4e2;
+
+  /* -- text -- */
+  --text:        #16262b;
+  --text-dim:    #566a6f;
+  --text-faint:  #7d9096;
+  --on-accent:   #f4faf9;
+
+  /* -- brand / accent -- */
+  --accent:       #12726c;
+  --accent-strong:#0b524d;
+  --accent-soft:  #d3e5e3;
+  --accent-wash:  #eef7f6;
+
+  /* -- semantic cause colors (fixed across the whole app) -- */
+  --scarcity:     #ab4d1c;
+  --scarcity-soft:#f3e1d3;
+  --conveyance:   #35548f;
+  --conveyance-soft:#dde4f2;
+  --precaution:   #8e6c14;
+  --precaution-soft:#f1e6c8;
+
+  /* -- risk badges -- */
+  --risk-low:      #12726c;
+  --risk-moderate: #8e6c14;
+  --risk-elevated: #ab4d1c;
+
+  /* -- deltas -- */
+  --pos: #1f7a4d;
+  --neg: #ab4d1c;
+
+  /* -- the instrument rail is deliberately fixed-dark in both themes --
+     it reads as a physical gauge panel, not a themed UI chrome element */
+  --rail-bg:      #0d1a1e;
+  --rail-bg-2:    #14252a;
+  --rail-line:    #253a3f;
+  --rail-text:    #b7c9c7;
+  --rail-text-dim:#5f7579;
+  --rail-active:  #4bbfb5;
+
+  --shadow-sm: 0 1px 2px rgba(13,26,30,.06);
+  --shadow-md: 0 1px 2px rgba(13,26,30,.06), 0 8px 24px -12px rgba(13,26,30,.18);
+  --shadow-lg: 0 4px 12px rgba(13,26,30,.10), 0 16px 40px -16px rgba(13,26,30,.28);
+
+  /* sequential ramp for the Bhatsa multi-year chart — oldest to newest,
+     newest year carries the most saturation so it reads as "current" */
+  --seq-1: #b7cfcc;
+  --seq-2: #8fbab5;
+  --seq-3: #5a9d96;
+  --seq-4: #2a9d94;
+  --seq-5: #0b524d;
+
+  /* -- type -- */
+  --font-display: ui-serif, Georgia, "Times New Roman", serif;
+  --font-ui:      system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:    ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+
+  /* -- shape / spacing -- */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --rail-w: 76px;
+  --rail-w-collapsed: 0px;
+
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+
+:root[data-theme="dark"] {
+  --ground:      #0b1518;
+  --surface:     #14252a;
+  --surface-2:   #1b3037;
+  --surface-3:   #223a41;
+  --line:        #2b464e;
+  --line-soft:   #223940;
+
+  --text:        #e4eeec;
+  --text-dim:    #9fb4b8;
+  --text-faint:  #708589;
+  --on-accent:   #06110f;
+
+  --accent:       #4bbfb5;
+  --accent-strong:#7fd6cd;
+  --accent-soft:  #1d3d3c;
+  --accent-wash:  #122726;
+
+  --scarcity:     #e08a54;
+  --scarcity-soft:#3a2417;
+  --conveyance:   #7fa3e0;
+  --conveyance-soft:#1c2c47;
+  --precaution:   #d4ab3c;
+  --precaution-soft:#3a2f10;
+
+  --risk-low:      #4bbfb5;
+  --risk-moderate: #d4ab3c;
+  --risk-elevated: #e08a54;
+
+  --pos: #4fbf8a;
+  --neg: #e08a54;
+
+  --rail-bg:      #070f11;
+  --rail-bg-2:    #0d1a1e;
+  --rail-line:    #1c2f33;
+  --rail-text:    #9fb4b8;
+  --rail-text-dim:#4b6266;
+  --rail-active:  #4bbfb5;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --shadow-md: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,.45), 0 16px 40px -16px rgba(0,0,0,.7);
+
+  --seq-1: #2c4a4a;
+  --seq-2: #3d6b67;
+  --seq-3: #4f9a90;
+  --seq-4: #4bbfb5;
+  --seq-5: #a4ede4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

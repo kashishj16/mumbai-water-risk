@@ -1,0 +1,8 @@
+obs_date,lake,stock_pct,stock_ml,useful_capacity_ml,treatment_plant,pct_of_system_capacity,days_if_sole_source
+2026-07-27,Bhatsa,86.86,622794,717037,Bhandup,49.5,161.8
+2026-07-27,Middle Vaitarna,91.21,176516,193530,Bhandup,13.4,45.8
+2026-07-27,Upper Vaitarna,75.76,172022,227076,Bhandup/Panjrapur,15.7,44.7
+2026-07-27,Tansa,98.93,143534,145080,Panjrapur,10.0,37.3
+2026-07-27,Modak Sagar,100.0,128925,128925,Panjrapur,8.9,33.5
+2026-07-27,Vihar,100.0,27698,27698,Bhandup,1.9,7.2
+2026-07-27,Tulsi,100.0,8046,8046,Bhandup,0.6,2.1

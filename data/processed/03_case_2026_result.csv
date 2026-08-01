@@ -1,0 +1,5 @@
+obs_date,system_stock_pct,system_stock_ml,change_since_prev,bmc_action_that_day
+2026-07-15,49.73,719774,,
+2026-07-24,77.0,1114470,27.27,retained 10% (precaution)
+2026-07-25,83.68,1211153,6.68,
+2026-07-27,88.4,1279469,4.72,

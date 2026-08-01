@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mumbai Water Supply Risk — Reservoir Analytics</title>
+<meta name="description" content="An audit of every documented BMC water-supply cut against the reservoir stock that was in the lakes when it was announced.">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/charts.css') }}">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <nav class="rail" aria-label="Section navigation">
+    <div class="rail-brand" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s7 7.4 7 12a7 7 0 0 1-14 0c0-4.6 7-12 7-12z"/></svg>
+    </div>
+    <div class="rail-nav" id="rail-nav"></div>
+    <div class="rail-foot">
+      <span class="rail-status" title="Live SQLite-backed API" aria-hidden="true"></span>
+    </div>
+  </nav>
+
+  <div>
+    <header class="topbar">
+      <div class="topbar-title">
+        <span class="topbar-eyebrow">BMC Reservoir Analytics · 7 lakes</span>
+        <h1 class="topbar-h1">Mumbai Water Supply Risk</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="btn" style="cursor:default" id="last-updated-badge" data-tip="Latest system-stock reading on file" aria-label="Latest system-stock reading on file" tabindex="0">—</span>
+        <a class="btn" href="https://github.com/kashishj16/mumbai-water-risk" target="_blank" rel="noopener">Source &amp; methodology</a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark theme"></button>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- ============ OVERVIEW ============ -->
+      <section class="section" id="overview">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">System-wide</p>
+            <h2 class="section-title">Overview</h2>
+            <p class="section-sub">An audit of every documented BMC water-supply cut against the reservoir stock that was actually in the lakes when it was announced. Of eight cut events on record, only one occurred at genuinely low storage.</p>
+          </div>
+        </div>
+
+        <div class="kpi-row" id="kpi-row"></div>
+
+        <div class="filter-bar" id="filter-bar"></div>
+
+        <div class="grid-2">
+          <div class="panel" id="network-panel"></div>
+          <div>
+            <div class="panel">
+              <p class="panel-title">Headline finding</p>
+              <div class="callout" style="margin-top:8px">
+                <p>On <strong>14 July 2026</strong> BMC imposed a 20% supply cut, citing repair work on the Pise weir
+                gates plus irregular Bhatsa discharge — an <strong>infrastructure failure, not a drought</strong>.
+                Storage rose 38.7 points over the next twelve days while the cut stayed in force.</p>
+                <p>A widely-syndicated headline read storage as "falling to 49.73%" — actually a year-on-year
+                comparison against a wetter 2025, taken mid-fill. By 27 July the gap had closed to −1.3 points.</p>
+              </div>
+            </div>
+            <div class="panel">
+              <p class="panel-title">At a glance</p>
+              <div class="stat-row" id="glance-stats"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TRAJECTORY ============ -->
+      <section class="section" id="trajectory">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Case study</p>
+            <h2 class="section-title">July 2026 trajectory</h2>
+            <p class="section-sub">The closest thing to a continuous series in this dataset: four system-stock readings across a fortnight, with the two cut events that fall in the same window.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="chart-box h-320"><canvas id="trajectory-chart"></canvas></div>
+        </div>
+        <div class="panel" id="case-2026-table"></div>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="panel">
+            <p class="panel-title">Same calendar date, three years</p>
+            <p class="panel-sub">Only two date-pairs are comparable across 2024 / 2025 / 2026.</p>
+            <div class="chart-box h-260"><canvas id="yoy-chart"></canvas></div>
+          </div>
+          <div class="panel">
+            <p class="panel-title">Reading this comparison</p>
+            <p class="panel-sub" style="margin-bottom:10px">A same-date year-on-year gap is a statement about where 2026 sits relative to a wetter or drier prior year — it is not a "fall" in absolute terms, and shouldn't be reported as one.</p>
+            <div class="stat-row" id="yoy-stats"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESERVOIRS ============ -->
+      <section class="section" id="reservoirs">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Supply concentration</p>
+            <h2 class="section-title">Reservoirs</h2>
+            <p class="section-sub">Bhatsa alone holds close to half of system capacity — the structural reason one weir failure on its line could force a city-wide cut while the other six lakes were filling.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="chart-box h-320"><canvas id="days-of-supply-chart"></canvas></div>
+        </div>
+        <div class="panel" id="lakes-table" style="margin-top:16px"></div>
+      </section>
+
+      <!-- ============ CAUSES ============ -->
+      <section class="section" id="causes">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Classification, not forecasting</p>
+            <h2 class="section-title">Causes</h2>
+            <p class="section-sub">Scarcity, conveyance, and precaution currently reach residents as one undifferentiated message — a shortage asks people to conserve, a broken weir gate asks them to wait.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <p class="panel-title">Events by stated cause</p>
+            <div class="chart-box h-260"><canvas id="cause-donut"></canvas></div>
+          </div>
+          <div class="panel" id="confidence-panel"></div>
+        </div>
+      </section>
+
+      <!-- ============ BHATSA ============ -->
+      <section class="section" id="bhatsa">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Officially sourced, one reservoir</p>
+            <h2 class="section-title">Bhatsa, five seasons</h2>
+            <p class="section-sub">103 weekly readings from the Central Water Commission's own bulletin, 2020–2024 — the only multi-year series in this project that comes from an official archive rather than a live scrape. Click a year in the legend to isolate it.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="chart-box h-320"><canvas id="bhatsa-chart"></canvas></div>
+        </div>
+        <div class="panel" id="bhatsa-yearly-table" style="margin-top:16px"></div>
+      </section>
+
+      <!-- ============ EVENTS ============ -->
+      <section class="section" id="events">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">2016 – 2026</p>
+            <h2 class="section-title">Event audit</h2>
+            <p class="section-sub">Every documented cut, checked against the reservoir stock on record for that date. One 2018 reading is flagged as non-contemporaneous rather than silently used.</p>
+          </div>
+        </div>
+        <div class="panel" id="events-timeline-panel">
+          <div id="events-timeline"></div>
+        </div>
+        <div id="events-table" style="margin-top:16px"></div>
+      </section>
+
+      <!-- ============ RISK ============ -->
+      <section class="section" id="risk">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Analytics</p>
+            <h2 class="section-title">Risk</h2>
+            <p class="section-sub">A qualitative read built transparently from figures already shown above — not a new measurement.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="panel" id="risk-snapshot"></div>
+            <div class="panel" id="risk-prediction"></div>
+          </div>
+          <div>
+            <div class="panel" id="risk-recommendation"></div>
+            <div class="panel" id="risk-confidence"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ METHODOLOGY ============ -->
+      <section class="section" id="methodology">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Read this first</p>
+            <h2 class="section-title">Data &amp; methodology</h2>
+            <p class="section-sub">The gaps are the most important thing to understand about this project.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <p class="panel-title">Sources and their limits</p>
+            <div class="table-wrap" style="margin-top:10px">
+              <table class="data-table">
+                <thead><tr><th>Source</th><th>Gave</th><th>Limitation</th></tr></thead>
+                <tbody>
+                  <tr><td>CWC Reservoir Storage Bulletin</td><td>103 weekly Bhatsa readings, 2020–2024</td><td>Weekly, Bhatsa &amp; Vaitarna only. CWC stopped publishing after May 2025.</td></tr>
+                  <tr><td>BMC Hydraulic Engineer's Dept</td><td>Today's per-lake stock, all 7 lakes</td><td>Live snapshot only — no public archive.</td></tr>
+                  <tr><td>News archives</td><td>The 8-event cut table</td><td>Hand-assembled; 2 of 8 dates unverified.</td></tr>
+                  <tr><td>Public trackers</td><td>Same-date prior-year figures</td><td>No history pages, no API.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div class="panel">
+              <p class="panel-title">The denominator trap</p>
+              <p class="panel-sub" style="margin-bottom:0">CWC lists Bhatsa's live capacity as 942,000 ML; BMC's useful-capacity figure for the same dam is 717,037 ML, because Bhatsa also serves irrigation and Thane's municipal draw. Every percentage on this page is computed against its own source's denominator — the two are never combined.</p>
+            </div>
+            <div class="panel">
+              <p class="panel-title">Integrity checks, run on every build</p>
+              <div id="validation-checklist" style="margin-top:8px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <p class="panel-title">What I would do differently with better access</p>
+          <ul style="margin:10px 0 0; padding-left:20px; font-size:.86rem; color:var(--text-dim); line-height:1.7">
+            <li><strong>Zone-level risk</strong> — scoped and cut. BMC applies cuts city-wide, not by lake-of-origin, and no public lake→ward mapping exists.</li>
+            <li><strong>Catchment rainfall</strong> — IMD's gridded daily rainfall would allow a real runoff coefficient per lake, not a point gauge at the dam.</li>
+            <li><strong>A daily per-lake archive</strong>, built forward from today — it does not exist yet, and in three years it would be the only one.</li>
+            <li><strong>More events</strong> — the record thins before 2019. An RTI request or BMC press-archive pull would make cause classification statistically testable rather than descriptive.</li>
+          </ul>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <p class="panel-title">This dashboard</p>
+          <p class="panel-sub" style="margin-bottom:0">Flask + SQLite backend, serving the project's own <code>sql/*.sql</code> files unmodified through a small REST API. Vanilla JS frontend, Chart.js for charts, no build step. The dataset is small by design, so filters run client-side against a single fetch rather than round-tripping the server per interaction — the API is still fully queryable on its own for anything else that wants this data.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-grid">
+        <div>
+          <h4>Coverage</h4>
+          <p>7 lakes, 1,447,363 ML useful storage, supplying 20M+ people.</p>
+          <p>Event record: 2016–2026. Bhatsa series: 2020–2024 (CWC).</p>
+        </div>
+        <div>
+          <h4>Data as of</h4>
+          <p>27 July 2026. Storage figures are BMC Hydraulic Engineer's Department 6 a.m. readings.</p>
+          <p>Every event in <code>water_cut_events.csv</code> carries a source URL and confidence flag.</p>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <p>By Kashish Jhawer. <a href="https://github.com/kashishj16/mumbai-water-risk" target="_blank" rel="noopener">Source on GitHub →</a></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
